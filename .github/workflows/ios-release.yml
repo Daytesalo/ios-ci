@@ -49,7 +49,8 @@ jobs:
     needs: claim
     if: needs.claim.outputs.id != ''
     runs-on: macos-15
-    timeout-minutes: 40
+    # A cold cache (a new repository) needs about 40 minutes; the release service's lease ends 50 minutes after the claim.
+    timeout-minutes: 46
     env:
       SRC: /private/tmp/meux
       GOMAXPROCS: 2
